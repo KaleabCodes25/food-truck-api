@@ -22,8 +22,13 @@ public class TruckService {
         this.menuItemRepository = menuItemRepository;
     }
 
-    public List<Truck> getAll() {
-        return truckRepository.findAll();
+    public List<Truck> getAll(String city,String foodType) {
+
+        List<Truck> trucks = truckRepository.findAll();
+        return trucks.stream()
+                .filter(truck -> city == null || truck.getCity().equalsIgnoreCase(city))
+                .filter(truck -> foodType == null || truck.getFoodType().equalsIgnoreCase(foodType))
+                .toList();
     }
 
     public Truck getById(int id) {
@@ -55,7 +60,7 @@ public class TruckService {
         // PUT replaces the truck: copy every field from the request
         existing.setName(truck.getName());
         existing.setCity(truck.getCity());
-        existing.setFoodType(existing.getFoodType());
+        existing.setFoodType(truck.getFoodType());
         existing.setDescription(truck.getDescription());
         return truckRepository.save(existing);
     }

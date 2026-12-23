@@ -33,8 +33,9 @@ public class TruckController {
 
     // GET /trucks
     @GetMapping
-    public List<Truck> getAll() {
-        return truckService.getAll();
+    public List<Truck> getAll(@RequestParam(required = false) String city,
+                              @RequestParam(required = false) String foodType ) {
+        return truckService.getAll(city,foodType);
     }
 
     // GET /trucks/2
