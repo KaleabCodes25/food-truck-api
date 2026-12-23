@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 // Receives every request for /menu-items and decides the answer.
@@ -30,6 +31,7 @@ public class MenuItemController {
     }
     // add the annotation for a GET action
     //     GET http://localhost:8080/menu-items
+
     @GetMapping
     @PreAuthorize("permitAll()")
     public List<MenuItem> getAll() {

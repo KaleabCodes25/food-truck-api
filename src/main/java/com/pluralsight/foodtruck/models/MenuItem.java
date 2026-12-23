@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
@@ -26,6 +28,8 @@ public class MenuItem {
     private String name;
 
     // Money is always BigDecimal, never double
+    @NotNull(message = "A price is required")
+    @Min(value = 0, message = "The price cannot be negative")
     @Column(name = "price")
     private BigDecimal price;
 

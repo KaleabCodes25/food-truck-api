@@ -73,7 +73,7 @@ public class TruckController {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "A truck " + truck.getName() + " " + truck.getCity() + " already exists");
         }
-        return ResponseEntity.ok(saved);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     // PUT /trucks/2

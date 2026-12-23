@@ -4,7 +4,10 @@ import com.pluralsight.foodtruck.models.MenuItem;
 import com.pluralsight.foodtruck.repository.MenuItemRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
+
+import static java.util.Locale.filter;
 
 // The work on menu items: reading and saving dishes.
 // Ticket 1: write the body of each method. TruckService shows the same work for trucks.
@@ -24,6 +27,7 @@ public class MenuItemService {
     public MenuItem getById(int id) {
         // get one menu item by its id; null when there is none
         return menuItemRepository.findById(id).orElse(null);
+
     }
 
     public MenuItem create(MenuItem menuItem) {
