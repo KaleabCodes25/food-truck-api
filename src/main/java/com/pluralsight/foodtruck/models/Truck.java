@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 // One food truck, and one row of the trucks table.
 @Entity
@@ -17,12 +18,15 @@ public class Truck {
     @Column(name = "truck_id")
     private int truckId;
 
+    @NotBlank(message = "A name is required")
     @Column(name = "name")
     private String name;
 
+    @NotBlank(message = "A city is required")
     @Column(name = "city")
     private String city;
 
+    @NotBlank(message = "A foodType is required")
     @Column(name = "food_type")
     private String foodType;
 

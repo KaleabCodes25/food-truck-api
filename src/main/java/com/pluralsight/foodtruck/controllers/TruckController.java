@@ -3,6 +3,7 @@ package com.pluralsight.foodtruck.controllers;
 import com.pluralsight.foodtruck.models.MenuItem;
 import com.pluralsight.foodtruck.models.Truck;
 import com.pluralsight.foodtruck.service.TruckService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -60,14 +61,19 @@ public class TruckController {
 
     // POST /trucks
     @PostMapping
-    public ResponseEntity<Truck> create(@RequestBody Truck truck) {
+    public ResponseEntity<Truck> create(@Valid @RequestBody Truck truck) {
         Truck saved = truckService.create(truck);
+        if (saved == null) {
+            // 409 Conflict: the request is well-formed, but it clashes with a row that is already there
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "A truck " + truck.getName() + " " + truck.getCity() + " already exists");
+        }
         return ResponseEntity.ok(saved);
     }
 
     // PUT /trucks/2
     @PutMapping("/{id}")
-    public Truck update(@PathVariable int id, @RequestBody Truck truck) {
+    public Truck update(@PathVariable int id, @Valid @RequestBody Truck truck) {
         Truck updated = truckService.update(id, truck);
         if (updated == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No truck with id " + id);
