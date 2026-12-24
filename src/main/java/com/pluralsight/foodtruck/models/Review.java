@@ -1,30 +1,37 @@
 package com.pluralsight.foodtruck.models;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
+// One review of a truck by a user, and one row of the reviews table.
+// Ticket 2: a new class.
 @Entity
 @Table(name = "reviews")
 public class Review {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "review_id")
     private int reviewId;
 
     @Column(name = "truck_id")
-    @NotNull(message = "Truck_id cannot be empty")
     private int truckId;
 
+    // Filled in by the API from the logged-in user, never taken from the body
     @Column(name = "user_id")
-    @NotNull(message = "user_id cannot be empty")
     private int userId;
 
+    @Min(value = 1, message = "A rating is 1 to 5")
+    @Max(value = 5, message = "A rating is 1 to 5")
     @Column(name = "rating")
-    @NotNull(message = "rating cannot be empty")
     private int rating;
 
-    @Column(name = "comment",length = 500)
+    @Column(name = "comment")
     private String comment;
 
     public Review() {
@@ -38,45 +45,43 @@ public class Review {
         this.comment = comment;
     }
 
-    public int getReview_id() {
+    public int getReviewId() {
         return reviewId;
     }
 
-    public int getTruck_id() {
+    public void setReviewId(int reviewId) {
+        this.reviewId = reviewId;
+    }
+
+    public int getTruckId() {
         return truckId;
     }
 
-    public int getUser_id() {
+    public void setTruckId(int truckId) {
+        this.truckId = truckId;
+    }
+
+    public int getUserId() {
         return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public int getRating() {
         return rating;
     }
 
-    public String getComment() {
-        return comment;
-    }
-
-    public void setReview_id(int review_id) {
-        this.reviewId = review_id;
-    }
-
-    public void setTruck_id(int truck_id) {
-        this.truckId = truck_id;
-    }
-
-    public void setUser_id(int user_id) {
-        this.userId = user_id;
-    }
-
     public void setRating(int rating) {
         this.rating = rating;
+    }
+
+    public String getComment() {
+        return comment;
     }
 
     public void setComment(String comment) {
         this.comment = comment;
     }
-
-
 }

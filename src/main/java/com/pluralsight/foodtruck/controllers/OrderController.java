@@ -31,11 +31,13 @@ public class OrderController {
         this.userService = userService;
     }
 
-    // GET /orders
+    // Ticket 7: the user comes from the token (Principal), so each user sees only their own orders.
+    // GET /orders: the orders of the user who is logged in, and no one else's
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    public List<Order> getAll() {
-        return orderService.getAll();
+    public List<Order> getMine(Principal principal) {
+        User user = userService.getByUserName(principal.getName());
+        return orderService.getByUserId(user.getId());
     }
 
     // POST /orders

@@ -28,9 +28,10 @@ public class OrderService {
         this.menuItemRepository = menuItemRepository;
     }
 
-    // Every order, each with its lines
-    public List<Order> getAll() {
-        List<Order> orders = orderRepository.findAll();
+    // Ticket 7: this was getAll(), which returned the orders of every user.
+    // The orders of one user, each with its lines
+    public List<Order> getByUserId(int userId) {
+        List<Order> orders = orderRepository.findByUserId(userId);
 
         for (Order order : orders) {
             order.setLines(orderLineRepository.findByOrderId(order.getOrderId()));
@@ -39,8 +40,9 @@ public class OrderService {
     }
 
     // Saves the order row, then one row per line.
+    // @Transactional: all of it is saved, or none of it. If a line fails,
+    // the order row and the lines already saved are rolled back.
     // Throws IllegalArgumentException when the order cannot be placed.
-    // @Transactional: all of it is saved, or none of it.
     @Transactional
     public Order placeOrder(int userId, Order order) {
         if (order.getLines() == null || order.getLines().isEmpty()) {

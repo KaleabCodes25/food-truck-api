@@ -18,15 +18,16 @@ public class Truck {
     @Column(name = "truck_id")
     private int truckId;
 
-    @NotBlank(message = "A name is required")
+    // Ticket 4: a name, a city and a food type are required (@NotBlank refuses an empty text)
+    @NotBlank(message = "A truck needs a name")
     @Column(name = "name")
     private String name;
 
-    @NotBlank(message = "A city is required")
+    @NotBlank(message = "A truck needs a city")
     @Column(name = "city")
     private String city;
 
-    @NotBlank(message = "A foodType is required")
+    @NotBlank(message = "A truck needs a food type")
     @Column(name = "food_type")
     private String foodType;
 
